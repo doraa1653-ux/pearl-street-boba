@@ -28,6 +28,7 @@
       color: var(--color-text);
       background: var(--color-background);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     h1,
@@ -79,6 +80,104 @@
       background: #e4f0e8;
     }
 
+    .side-doodles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .chibi-cup {
+      position: absolute;
+      width: 76px;
+      height: 92px;
+      border: 3px solid var(--color-text);
+      border-radius: 12px 12px 22px 22px;
+      background: var(--color-accent);
+      box-shadow: 0 8px 0 rgba(58, 39, 51, 0.08);
+      transform: rotate(-8deg);
+    }
+
+    .chibi-cup::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: -11px;
+      width: 84px;
+      height: 16px;
+      border: 3px solid var(--color-text);
+      border-radius: 999px;
+      background: var(--color-surface);
+    }
+
+    .chibi-cup::after {
+      content: "";
+      position: absolute;
+      left: 35px;
+      top: -34px;
+      width: 8px;
+      height: 30px;
+      border: 3px solid var(--color-text);
+      border-bottom: 0;
+      border-radius: 8px 8px 0 0;
+      background: var(--color-primary);
+      transform: rotate(10deg);
+    }
+
+    .chibi-face {
+      position: absolute;
+      left: 20px;
+      top: 37px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-text);
+      box-shadow: 28px 0 0 var(--color-text);
+    }
+
+    .chibi-face::after {
+      content: "⌣";
+      position: absolute;
+      left: 8px;
+      top: 5px;
+      color: var(--color-text);
+      font: 700 18px/1 "Nunito", sans-serif;
+    }
+
+    .pearl {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--color-text);
+    }
+
+    .pearl-one { left: 15px; bottom: 12px; }
+    .pearl-two { left: 32px; bottom: 8px; }
+    .pearl-three { right: 14px; bottom: 13px; }
+
+    .doodle-left {
+      left: max(1rem, calc(50% - 590px));
+      top: 27%;
+    }
+
+    .doodle-right {
+      right: max(1rem, calc(50% - 590px));
+      top: 62%;
+      background: #f5c879;
+      transform: rotate(8deg) scale(0.88);
+    }
+
+    .doodle-sparkle {
+      position: absolute;
+      color: var(--color-secondary);
+      font-family: "Fredoka", sans-serif;
+      font-size: 2rem;
+    }
+
+    .sparkle-left { left: max(5rem, calc(50% - 520px)); top: 22%; }
+    .sparkle-right { right: max(5rem, calc(50% - 520px)); top: 58%; color: var(--color-accent); }
+
     @keyframes hero-enter {
       from {
         opacity: 0;
@@ -93,6 +192,8 @@
     .site-header {
       background: var(--color-surface);
       border-bottom: 1px solid var(--color-border);
+      position: relative;
+      z-index: 1;
     }
 
     .navbar {
@@ -195,6 +296,8 @@
       max-width: 980px;
       margin: 0 auto;
       padding: 1.5rem;
+      position: relative;
+      z-index: 1;
     }
 
     section h2 {
@@ -330,6 +433,8 @@
       background: var(--color-text);
       color: #fff8f0;
       padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 1;
     }
 
     .footer-inner {
@@ -367,6 +472,10 @@
     }
 
     @media (max-width: 800px) {
+      .side-doodles {
+        display: none;
+      }
+
       .hero,
       .card-grid,
       .info-grid,
@@ -377,6 +486,23 @@
   </style>
 </head>
 <body>
+  <div class="side-doodles" aria-hidden="true">
+    <div class="chibi-cup doodle-left">
+      <span class="chibi-face"></span>
+      <span class="pearl pearl-one"></span>
+      <span class="pearl pearl-two"></span>
+      <span class="pearl pearl-three"></span>
+    </div>
+    <span class="doodle-sparkle sparkle-left">✦</span>
+    <div class="chibi-cup doodle-right">
+      <span class="chibi-face"></span>
+      <span class="pearl pearl-one"></span>
+      <span class="pearl pearl-two"></span>
+      <span class="pearl pearl-three"></span>
+    </div>
+    <span class="doodle-sparkle sparkle-right">✦</span>
+  </div>
+
   <header class="site-header">
     <nav class="navbar" aria-label="Main navigation">
       <a class="navbar-brand" href="#">Pearl Street Boba</a>
